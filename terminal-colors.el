@@ -6,7 +6,7 @@
 ;; URL: https://github.com/jamescherti/terminal-colors.el
 ;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: faces terminals
-;; Version: 0.0.9
+;; Version: 1.0.0
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;; This program is free software: you can redistribute it and/or modify
