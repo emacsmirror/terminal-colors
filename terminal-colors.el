@@ -122,7 +122,14 @@
 (defvar terminal-colors--color-bright-magenta nil)
 (defvar terminal-colors--color-bright-cyan nil)
 (defvar terminal-colors--color-bright-white nil)
-(defvar terminal-colors-default-foreground-background
+
+(define-obsolete-variable-alias
+  'terminal-colors-default-foreground-background
+  'terminal-colors-ui-palettes
+  "1.0.1"
+  "Obsolete. Use `terminal-colors-ui-palettes' instead.")
+
+(defvar terminal-colors-ui-palettes
   '(("white-on-black" . (("foreground" . "#ffffff")
                          ("background" . "#000000")
                          ("cursor" . "#ffffff")))
@@ -150,9 +157,15 @@
     ("dracula" . (("foreground" . "#f8f8f2")
                   ("background" . "#282a36")
                   ("cursor" . "#f8f8f2"))))
-  "Default foreground, background, and cursor colors for terminal themes.")
+  "Alist of foreground, background, and cursor colors for terminal themes.")
 
-(defvar terminal-colors-colors
+(define-obsolete-variable-alias
+  'terminal-colors-colors
+  'terminal-colors-themes
+  "1.0.1"
+  "Obsolete. Use `terminal-colors-themes' instead.")
+
+(defvar terminal-colors-themes
   '(("gnome-terminal-tango-dark" .
      (("default-colors" . "white-on-black")
       ("colors" . (("black" . "#2e3436")
@@ -594,10 +607,9 @@
 
 (defun terminal-colors--load-default-default-fg-bg (default-fg-bg)
   "Load default terminal background, foreground, and cursor color.
-DEFAULT-FG-BG is the name of an item in
-`terminal-colors-default-foreground-background'."
+DEFAULT-FG-BG is the name of an item in `terminal-colors-ui-palettes'."
   (let ((colors (cdr (assoc default-fg-bg
-                            terminal-colors-default-foreground-background))))
+                            terminal-colors-ui-palettes))))
     (unless colors
       (error "No colors found for %s" default-fg-bg))
     (let ((fg (cdr (assoc "foreground" colors)))
@@ -686,17 +698,17 @@ DEFAULT-FG-BG is the name of an item in
 
 (defun terminal-colors-get-all-theme-names ()
   "Return a list of all available theme names."
-  (mapcar #'car terminal-colors-colors))
+  (mapcar #'car terminal-colors-themes))
 
 ;;;###autoload
 (defun terminal-colors-load (&optional theme)
   "Load terminal theme by THEME, applying color and default settings."
   (interactive (list (completing-read "Select theme: "
-                                      (mapcar #'car terminal-colors-colors)
+                                      (mapcar #'car terminal-colors-themes)
                                       nil t)))
   (unless theme
     (setq theme terminal-colors-default-theme))
-  (let* ((theme-data (cdr (assoc theme terminal-colors-colors)))
+  (let* ((theme-data (cdr (assoc theme terminal-colors-themes)))
          (default-colors (cdr (assoc "default-colors" theme-data)))
          (color-alist (cdr (assoc "colors" theme-data))))
     (unless color-alist

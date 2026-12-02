@@ -200,6 +200,10 @@ The following terminal themes are included out of the box:
 - Automatic reapplication of the active terminal palette when switching Emacs color themes via `load-theme`.
 - Interactive palette switching with live redrawing of open terminal buffers via `M-x terminal-colors-load`.
 
+## Comments from users
+
+- [linwaytin](https://github.com/jamescherti/terminal-colors.el/issues/3): "I like to use light themes, except for terminal emulators, so thanks for this package."
+
 ## Author and License
 
 The *terminal-colors* Emacs package has been written by [James Cherti](https://www.jamescherti.com/) and is distributed under terms of the GNU General Public License version 3, or, at your choice, any later version.
