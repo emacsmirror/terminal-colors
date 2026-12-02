@@ -1,4 +1,4 @@
-# terminal-colors.el - Make your Emacs terminal colors look like a real terminal (vterm, eat, term, and ansi-color)
+# terminal-colors.el - Make your Emacs terminal colors look like a real terminal (vterm, eat, term, and ansi-term)
 ![Build Status](https://github.com/jamescherti/terminal-colors.el/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/github/license/jamescherti/terminal-colors.el)
 ![](https://jamescherti.com/misc/made-for-gnu-emacs.svg)
