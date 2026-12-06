@@ -60,9 +60,6 @@
 
 (defvar ansi-term-color-vector)
 (defvar vterm-color-palette)
-(defvar vterm--term)
-(declare-function vterm--redraw "vterm" (term))
-(declare-function vterm--get-color "vterm" (index &rest args))
 
 ;;; Variables
 
@@ -1173,7 +1170,8 @@ Preserve indexed colors and explicit underline and `inverse-video' colors."
              (bound-and-true-p vterm--term))
     (let ((inhibit-read-only t)
           (inhibit-redisplay t))
-      (vterm--redraw vterm--term))))
+      (when (fboundp 'vterm--redraw)
+        (vterm--redraw (bound-and-true-p vterm--term))))))
 
 (defun terminal-colors-vterm--reset ()
   "Reset the Terminal Theme."
@@ -1232,7 +1230,8 @@ Preserve indexed colors and explicit underline and `inverse-video' colors."
       (condition-case err
           (progn
             (require 'vterm)
-            (if (fboundp 'terminal-colors-vterm--get-color-override)
+            (if (and (fboundp 'terminal-colors-vterm--get-color-override)
+                     (fboundp 'vterm--get-color))
                 (advice-add 'vterm--get-color :around #'terminal-colors-vterm--get-color-override)
               (message "[terminal-colors] Warning: terminal-colors-vterm--get-color-override"))
             (add-hook 'terminal-colors--after-load-hook
